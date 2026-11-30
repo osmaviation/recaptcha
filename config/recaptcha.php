@@ -43,7 +43,7 @@ return [
     | Version
     |--------------------------------------------------------------------------
     |
-    | Set which version of ReCaptcha to use.
+    | Set which version of ReCaptcha to use: 1, 2, 3 or "enterprise".
     |
     */
 
@@ -61,6 +61,22 @@ return [
     'threshold' => env('RECAPTCHA_V3_THRESHOLD', 0.5),
     'actions' => [
         'register' => 'register'
-    ]
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Enterprise specific options
+    |--------------------------------------------------------------------------
+    |
+    | Used when version is "enterprise". Tokens are verified through the
+    | CreateAssessment API with the Google Cloud project id and an API key
+    | restricted to the reCAPTCHA Enterprise API. public_key must be the site key.
+    |
+    */
+
+    'enterprise' => [
+        'project_id' => env('RECAPTCHA_PROJECT_ID', ''),
+        'api_key' => env('RECAPTCHA_API_KEY', ''),
+    ],
 
 ];

@@ -25,6 +25,14 @@ If you have auto-discovery enabled the package will register itself.
 
 ## Usage
 
+### Enterprise (Google Cloud)
+Keys created in the Google Cloud console (Fraud Defense) are verified through the CreateAssessment API instead of siteverify.
+
+1. Set `RECAPTCHA_VERSION=enterprise`.
+2. Set `RECAPTCHA_PUBLIC_KEY` to the site key, `RECAPTCHA_PROJECT_ID` to the Google Cloud project id and `RECAPTCHA_API_KEY` to an API key restricted to the reCAPTCHA Enterprise API.
+3. Load `enterprise.js` on the frontend and send the token from `grecaptcha.enterprise.execute()` with the action configured in `recaptcha.actions.register`.
+4. Validate with `'g-recaptcha-response' => 'required|recaptcha'`. The token must be valid, the action must match and the score must be above `RECAPTCHA_V3_THRESHOLD`.
+
 ### v2 (No Captcha)
 1. In your form, use `{!! Recaptcha::render() !!}` to echo out the markup.
 2. In your validation rules, add the following:
