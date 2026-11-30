@@ -49,4 +49,24 @@ class HttpClient
             return false;
         }
     }
+
+    /**
+     * Post a JSON body and get the http response
+     *
+     * @param array $body
+     * @return array|boolean
+     */
+    public function post($body = [])
+    {
+        try {
+            return Http::timeout(app('config')->get('recaptcha.options.timeout', 1))
+                ->asJson()
+                ->post($this->url, $body)
+                ->throw()
+                ->json();
+        } catch (\Exception $e) {
+            app('log')->error('[Recaptcha] request error: ' . $e->getMessage());
+            return false;
+        }
+    }
 }

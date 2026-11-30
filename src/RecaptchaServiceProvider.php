@@ -60,6 +60,10 @@ class RecaptchaServiceProvider extends ServiceProvider
     protected function bindRecaptcha()
     {
         $this->app->bind('recaptcha.service', function () {
+            if (app('config')->get('recaptcha.version') === 'enterprise') {
+                return new Service\CheckRecaptchaEnterprise;
+            }
+
             if (app('config')->get('recaptcha.version', false) == 2 || app('config')->get('recaptcha.v2', false)) {
                 return new Service\CheckRecaptchaV2;
             }
